@@ -16,7 +16,6 @@ import {
 } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
 import {
     Sheet,
     SheetClose,
@@ -45,21 +44,25 @@ export default function Header() {
 
     return (
         <header className="border-b border-white/10 bg-[#101014] text-white">
-            <div className="mx-auto flex h-[68px] items-center gap-4 px-4 sm:h-[76px] md:gap-8 md:px-8 xl:px-[68px]">
-                <Link href="/" className="flex shrink-0 items-center gap-2.5 sm:gap-3" aria-label="Tunely home">
+            <div className="mx-auto flex h-17 items-center gap-4 px-4 sm:h-19 md:gap-8 md:px-8 xl:px-17">
+                <Link
+                    href="/"
+                    className="flex shrink-0 items-center gap-2.5 rounded-xl px-2 py-1 transition-colors duration-300 ease-out sm:gap-3"
+                    aria-label="MTune home"
+                >
                     <span className="flex size-10 items-center justify-center rounded-xl bg-violet-600 sm:size-11">
                         <AudioLines size={23} strokeWidth={2.5} />
                     </span>
-                    <span className="text-xl font-bold tracking-tight sm:text-2xl">MTune</span>
+                    <span className="font-heading text-xl font-bold tracking-[-0.04em] sm:text-2xl">MTune</span>
                 </Link>
 
                 <nav aria-label="Main navigation" className="hidden items-center gap-2 lg:flex">
                     <Link
                         href="/"
-                        className={`flex items-center gap-2 rounded-full px-5 py-3 font-semibold transition ${
+                        className={`flex items-center gap-2 rounded-full px-5 py-3 font-semibold transition-colors duration-300 ease-out hover:bg-violet-950/40 hover:text-violet-100 ${
                             pathname === "/"
                                 ? "bg-violet-950/80 text-white"
-                                : "text-zinc-300 hover:text-violet-200"
+                                : "text-zinc-300"
                         }`}
                         aria-current={pathname === "/" ? "page" : undefined}
                     >
@@ -68,10 +71,10 @@ export default function Header() {
                     </Link>
                     <Link
                         href="/browse"
-                        className={`flex items-center gap-2 rounded-full px-5 py-3 font-semibold transition ${
+                        className={`flex items-center gap-2 rounded-full px-5 py-3 font-semibold transition-colors duration-300 ease-out hover:bg-violet-950/40 hover:text-violet-100 ${
                             pathname === "/browse"
-                                ? "bg-violet-950/80 text-white"
-                                : "text-zinc-300 hover:text-violet-200"
+                                ? "bg-violet-900/70 text-violet-200"
+                                : "text-zinc-300"
                         }`}
                         aria-current={pathname === "/browse" ? "page" : undefined}
                     >
@@ -80,10 +83,10 @@ export default function Header() {
                     </Link>
                     <Link
                         href="/playlists"
-                        className={`flex items-center gap-2 rounded-full px-5 py-3 font-semibold transition ${
+                        className={`flex items-center gap-2 rounded-full px-5 py-3 font-semibold transition-colors duration-300 ease-out hover:bg-violet-950/40 hover:text-violet-100 ${
                             pathname === "/playlists"
                                 ? "bg-violet-950/80 text-white"
-                                : "text-zinc-300 hover:text-violet-200"
+                                : "text-zinc-300"
                         }`}
                         aria-current={pathname === "/playlists" ? "page" : undefined}
                     >
@@ -92,10 +95,10 @@ export default function Header() {
                     </Link>
                     <Link
                         href="/liked-songs"
-                        className={`flex items-center gap-2 rounded-full px-5 py-3 font-semibold transition ${
+                        className={`flex items-center gap-2 rounded-full px-5 py-3 font-semibold transition-colors duration-300 ease-out hover:bg-violet-950/40 hover:text-violet-100 ${
                             pathname === "/liked-songs"
                                 ? "bg-violet-950/80 text-white"
-                                : "text-zinc-300 hover:text-violet-200"
+                                : "text-zinc-300"
                         }`}
                         aria-current={pathname === "/liked-songs" ? "page" : undefined}
                     >
@@ -108,13 +111,13 @@ export default function Header() {
                     <div className="hidden items-center gap-1 sm:gap-2 lg:flex">
                         <Link
                             href="/login"
-                            className="rounded-full px-3 py-2.5 font-semibold text-zinc-200 transition hover:bg-white/5 sm:px-4"
+                            className="rounded-full px-3 py-2.5 font-semibold text-zinc-200 transition-colors duration-300 ease-out hover:bg-violet-950/40 hover:text-violet-100 sm:px-4"
                         >
                             Log in
                         </Link>
                         <Link
                             href="/signup"
-                            className="rounded-full bg-violet-600 px-4 py-2.5 font-semibold text-white transition hover:bg-violet-500 sm:px-5"
+                            className="rounded-full bg-violet-600 px-4 py-2.5 font-semibold text-white transition-colors duration-300 ease-out hover:bg-violet-500 sm:px-5"
                         >
                             Sign up
                         </Link>
@@ -122,15 +125,8 @@ export default function Header() {
 
                     <Sheet>
                         <SheetTrigger
-                            render={
-                                <Button
-                                    type="button"
-                                    size="icon-lg"
-                                    variant="ghost"
-                                    aria-label="Open menu"
-                                    className="rounded-xl text-zinc-200 hover:bg-white/5 hover:text-violet-200 lg:hidden"
-                                />
-                            }
+                            aria-label="Open menu"
+                            className="flex size-9 items-center justify-center rounded-xl text-zinc-200 transition-colors duration-300 ease-out hover:bg-violet-950/40 hover:text-violet-100 lg:hidden"
                         >
                             <Menu size={23} />
                         </SheetTrigger>
@@ -140,7 +136,7 @@ export default function Header() {
                             className="w-[85vw] overflow-y-auto border-white/10 bg-[#15151b] p-0 text-white sm:max-w-sm"
                         >
                             <SheetHeader className="border-b border-white/10 px-6 py-5">
-                                <SheetTitle className="flex items-center gap-3 text-xl font-bold text-white">
+                                <SheetTitle className="flex items-center gap-3 font-heading text-xl font-bold text-white">
                                     <span className="flex size-10 items-center justify-center rounded-xl bg-violet-600">
                                         <AudioLines size={22} strokeWidth={2.5} />
                                     </span>
@@ -161,10 +157,12 @@ export default function Header() {
                                                 <Link
                                                     href={link.href}
                                                     aria-current={isActive ? "page" : undefined}
-                                                    className={`flex items-center gap-3 rounded-xl px-4 py-3 font-semibold transition ${
+                                                    className={`flex items-center gap-3 rounded-xl px-4 py-3 font-semibold transition-colors duration-300 ease-out hover:bg-violet-950/40 hover:text-violet-100 ${
                                                         isActive
-                                                            ? "bg-violet-950/80 text-white"
-                                                            : "text-zinc-300 hover:text-violet-200"
+                                                            ? link.href === "/browse"
+                                                                ? "bg-violet-900/70 text-violet-200"
+                                                                : "bg-violet-950/80 text-white"
+                                                            : "text-zinc-300"
                                                     }`}
                                                 />
                                             }
@@ -192,10 +190,10 @@ export default function Header() {
                                                     type="button"
                                                     aria-pressed={isSelected}
                                                     onClick={() => setSelectedCategory(category.name)}
-                                                    className={`flex items-center gap-3 rounded-xl px-4 py-3 text-left font-semibold transition ${
+                                                    className={`flex items-center gap-3 rounded-xl cursor-pointer px-4 py-3 text-left font-semibold transition-colors duration-300 ease-out hover:bg-violet-950/40 hover:text-violet-100 ${
                                                         isSelected
                                                             ? "bg-violet-950/80 text-white"
-                                                            : "text-zinc-300 hover:text-violet-200"
+                                                            : "text-zinc-300"
                                                     }`}
                                                 />
                                             }
@@ -214,7 +212,7 @@ export default function Header() {
                                         render={
                                             <Link
                                                 href="/login"
-                                                className="rounded-xl px-4 py-3 font-semibold text-zinc-200 transition hover:text-violet-200"
+                                                className="rounded-xl bg-zinc-500/10 px-4 py-3 text-center font-semibold text-zinc-200 transition-colors duration-300 ease-out hover:bg-violet-950/40 hover:text-violet-100"
                                             />
                                         }
                                     >
@@ -225,7 +223,7 @@ export default function Header() {
                                         render={
                                             <Link
                                                 href="/signup"
-                                                className="rounded-xl bg-violet-600 px-4 py-3 text-center font-semibold text-white transition hover:bg-violet-500"
+                                                className="rounded-xl bg-violet-600 px-4 py-3 text-center font-semibold text-white transition-colors duration-300 ease-out hover:bg-violet-500"
                                             />
                                         }
                                     >
@@ -243,7 +241,7 @@ export default function Header() {
                             aria-controls="category-bar"
                             aria-expanded={isCategoryOpen}
                             onClick={() => setIsCategoryOpen(true)}
-                            className="flex size-9 items-center justify-center rounded-full text-zinc-400 transition hover:text-violet-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
+                            className="flex size-9 items-center justify-center rounded-full text-zinc-400 transition-colors duration-300 ease-out hover:bg-violet-950/40 hover:text-violet-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
                         >
                             <ChevronDown size={20} />
                         </button>
@@ -258,7 +256,7 @@ export default function Header() {
                     isCategoryOpen ? "max-h-14 translate-y-0 opacity-100" : "max-h-0 -translate-y-2 opacity-0"
                 }`}
             >
-                <div className="mx-auto flex h-14 items-center gap-1 px-4 sm:px-8 xl:px-[68px]">
+                <div className="mx-auto flex h-14 items-center gap-1 px-4 sm:px-8 xl:px-17">
                     <div
                         role="group"
                         aria-label="Filter by content type"
@@ -274,10 +272,10 @@ export default function Header() {
                                     type="button"
                                     aria-pressed={isSelected}
                                     onClick={() => setSelectedCategory(category.name)}
-                                    className={`flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition ${
+                                    className={`flex shrink-0 cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-300 ease-out ${
                                         isSelected
-                                            ? "bg-violet-600 text-white shadow-md shadow-violet-950/30 ring-1 ring-violet-300/20"
-                                            : "text-zinc-400 hover:text-violet-200"
+                                            ? "bg-violet-600 text-white hover:bg-violet-500"
+                                            : "text-zinc-400 hover:bg-violet-950/40 hover:text-violet-100"
                                     }`}
                                 >
                                     <Icon size={16} strokeWidth={2.25} />
@@ -293,7 +291,7 @@ export default function Header() {
                         aria-controls="category-bar"
                         aria-expanded={isCategoryOpen}
                         onClick={() => setIsCategoryOpen(false)}
-                        className="flex size-9 shrink-0 items-center justify-center rounded-full text-zinc-400 transition hover:text-violet-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
+                        className="flex size-9 shrink-0 items-center justify-center rounded-full text-zinc-400 transition-colors duration-300 ease-out hover:bg-violet-950/40 hover:text-violet-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
                     >
                         <ChevronUp size={20} />
                     </button>
