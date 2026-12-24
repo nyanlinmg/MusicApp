@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AudioLines, Pause, Play, Search } from "lucide-react";
 import MiniPlayer from "@/components/MiniPlayer";
 import { useFeaturedSong } from "@/hooks/useFeaturedSong";
@@ -56,46 +56,44 @@ export default function FeaturedSongHero() {
   const playerRef = useRef<YouTubePlayer | null>(null);
   const song = data ?? emptySong;
 
-  const createYouTubePlayer = useCallback(() => {
-    const YouTube = window.YT;
-    if (typeof YouTube?.Player !== "function" || !iframeRef.current || playerRef.current) return;
-
-    playerRef.current = new YouTube.Player(iframeRef.current, {
-      events: {
-        onReady: ({ target }) => {
-          playerRef.current = target;
-          setPlayerReady(true);
-          setIsPlaying(isVideoPlaying(target.getPlayerState()));
-        },
-        onStateChange: ({ data: state }) => setIsPlaying(isVideoPlaying(state)),
-      },
-    });
-  }, []);
-
   useEffect(() => {
     if (!playerOpen) return;
 
-    if (typeof window.YT?.Player === "function") {
-      createYouTubePlayer();
-      return;
+    function startPlayer() {
+      const Player = window.YT?.Player;
+      if (!Player || !iframeRef.current || playerRef.current) return;
+
+      playerRef.current = new Player(iframeRef.current, {
+        events: {
+          onReady: ({ target }) => {
+            playerRef.current = target;
+            setPlayerReady(true);
+            setIsPlaying(isVideoPlaying(target.getPlayerState()));
+          },
+          onStateChange: ({ data }) => setIsPlaying(isVideoPlaying(data)),
+        },
+      });
     }
 
-    window.onYouTubeIframeAPIReady = createYouTubePlayer;
+    if (window.YT?.Player) {
+      startPlayer();
+    } else {
+      window.onYouTubeIframeAPIReady = startPlayer;
 
-    const scriptUrl = "https://www.youtube.com/iframe_api";
-    if (!document.querySelector(`script[src="${scriptUrl}"]`)) {
-      const script = document.createElement("script");
-      script.src = scriptUrl;
-      script.async = true;
-      document.head.appendChild(script);
+      if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
+        const script = document.createElement("script");
+        script.src = "https://www.youtube.com/iframe_api";
+        script.async = true;
+        document.head.appendChild(script);
+      }
     }
 
     return () => {
-      if (window.onYouTubeIframeAPIReady === createYouTubePlayer) {
+      if (window.onYouTubeIframeAPIReady === startPlayer) {
         window.onYouTubeIframeAPIReady = undefined;
       }
     };
-  }, [playerOpen, createYouTubePlayer]);
+  }, [playerOpen]);
 
   useEffect(() => {
     if (!playerReady) return;
@@ -156,7 +154,7 @@ export default function FeaturedSongHero() {
             className="absolute inset-0 z-0 scale-105 object-cover opacity-50 blur-md"
           />
         )}
-        <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#171130]/85 via-[#171130]/55 to-[#171130]/20" />
+        <div className="absolute inset-0 z-0 bg-linear-to-r from-[#171130]/85 via-[#171130]/55 to-[#171130]/20" />
 
         <div className="relative z-10 mx-auto grid min-h-[calc(70vh-10rem)] max-w-[1688px] items-center gap-12 lg:grid-cols-[minmax(0,1fr)_456px] lg:gap-16">
           <div>
@@ -197,10 +195,7 @@ export default function FeaturedSongHero() {
                 {isPlaying ? "Pause" : "Play Now"}
               </button>
 
-              <div
-                aria-label="Song search design preview"
-                className="flex min-w-0 flex-1 gap-3"
-              >
+              <div aria-label="Song search design preview" className="flex min-w-0 flex-1 gap-3">
                 <div className="flex min-h-14 min-w-0 flex-1 items-center rounded-2xl bg-zinc-100 px-5 text-base text-zinc-500 sm:px-7 sm:text-lg">
                   Search for a song or artist...
                 </div>
@@ -228,20 +223,18 @@ export default function FeaturedSongHero() {
 
           <div
             id="featured-player"
-            className="relative mx-auto aspect-square w-full max-w-[456px] overflow-hidden rounded-3xl bg-gradient-to-br from-violet-900 to-violet-500 shadow-2xl shadow-violet-950/40"
+            className="relative mx-auto aspect-square w-full max-w-114 overflow-hidden rounded-3xl bg-linear-to-br from-violet-900 to-violet-500 shadow-2xl shadow-violet-950/40"
           >
             {playerOpen && song.id ? (
-              <>
-                <iframe
-                  ref={iframeRef}
-                  src={`https://www.youtube-nocookie.com/embed/${song.id}?autoplay=1&rel=0&enablejsapi=1`}
-                  title={`${song.title} by ${song.artistName}`}
-                  allow="autoplay; encrypted-media; picture-in-picture; web-share"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allowFullScreen
-                  className="absolute inset-0 size-full border-0"
-                />
-              </>
+              <iframe
+                ref={iframeRef}
+                src={`https://www.youtube-nocookie.com/embed/${song.id}?autoplay=1&rel=0&enablejsapi=1`}
+                title={`${song.title} by ${song.artistName}`}
+                allow="autoplay; encrypted-media; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+                className="absolute inset-0 size-full border-0"
+              />
             ) : song.thumbnailUrl ? (
               <Image
                 src={song.thumbnailUrl}

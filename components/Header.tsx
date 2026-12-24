@@ -116,7 +116,7 @@ export default function Header() {
                             Log in
                         </Link>
                         <Link
-                            href="/signup"
+                            href="/register"
                             className="rounded-full bg-violet-600 px-4 py-2.5 font-semibold text-white transition-colors duration-300 ease-out hover:bg-violet-500 sm:px-5"
                         >
                             Sign up
@@ -222,7 +222,7 @@ export default function Header() {
                                         nativeButton={false}
                                         render={
                                             <Link
-                                                href="/signup"
+                                                href="/register"
                                                 className="rounded-xl bg-violet-600 px-4 py-3 text-center font-semibold text-white transition-colors duration-300 ease-out hover:bg-violet-500"
                                             />
                                         }
