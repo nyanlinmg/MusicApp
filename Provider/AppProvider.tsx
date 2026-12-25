@@ -2,14 +2,9 @@
 
 import { createContext, ReactNode, useContext, useEffect, useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import type { UserType } from "@/types/global";
 
-export type User = {
-    id: number,
-    email: string,
-    name: string,
-    username: string,
-    password: string
-} | null;
+export type User = UserType | null;
 
 type AppContextType = {
     auth: User;
